@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ORBIX — Exploring the Unknown</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="js-cursor cursor"></div>
+  <div class="js-cursor-trail cursor__trail"></div>
+  <div class="js-scroll-progress scroll-progress"></div>
+  <canvas class="js-starfield starfield"></canvas>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="#" class="nav__brand">ORBIX</a>
+      <nav class="nav__links">
+        <a href="#about" class="nav__link">About</a>
+        <a href="#control" class="nav__link">Control</a>
+        <a href="#universe" class="nav__link">Universe</a>
+        <a href="#crew" class="nav__link">Crew</a>
+        <a href="#log" class="nav__link">Log</a>
+        <a href="#join" class="nav__link">Join</a>
+      </nav>
+      <button class="js-theme-toggle nav__toggle" aria-label="Toggle Earth view and deep space view">
+        <span class="nav__toggle-icon">🌙</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== 1. HERO ===== -->
+    <section class="hero">
+      <div class="hero__bg-photo"></div>
+      <div class="hero__bg-mesh"></div>
+
+      <svg class="hero__deco hero__deco--station" viewBox="0 0 120 60" aria-hidden="true">
+        <rect x="50" y="25" width="20" height="10" rx="2" />
+        <line x1="50" y1="30" x2="10" y2="15" />
+        <line x1="50" y1="30" x2="10" y2="45" />
+        <line x1="70" y1="30" x2="110" y2="15" />
+        <line x1="70" y1="30" x2="110" y2="45" />
+        <rect x="2" y="10" width="14" height="10" rx="1" />
+        <rect x="104" y="10" width="14" height="10" rx="1" />
+        <circle cx="60" cy="30" r="2.4" />
+      </svg>
+
+      <svg class="hero__deco hero__deco--astronaut" viewBox="0 0 60 90" aria-hidden="true">
+        <circle cx="30" cy="18" r="14" />
+        <path d="M16 32 Q30 24 44 32 L40 70 Q30 78 20 70 Z" />
+        <line x1="16" y1="40" x2="2" y2="55" />
+        <line x1="44" y1="40" x2="58" y2="55" />
+        <line x1="22" y1="70" x2="20" y2="86" />
+        <line x1="38" y1="70" x2="40" y2="86" />
+      </svg>
+
+      <div class="hero__inner">
+        <p class="hero__eyebrow">MISSION STATUS // ACTIVE</p>
+        <h1 class="js-hero-heading hero__heading">
+          <span class="js-typewriter hero__heading-text"></span><span class="hero__cursor">|</span>
+        </h1>
+        <p class="hero__sub">ORBIX sends crewed and autonomous missions past the edge of the known map — tracking systems, archiving discoveries, and opening the next launch window.</p>
+        <a href="#about" class="hero__cta">Begin the briefing</a>
+
+        <dl class="js-telemetry hero__telemetry">
+          <div class="hero__telemetry-item">
+            <dt class="hero__telemetry-label">ALT</dt>
+            <dd class="js-telemetry-alt hero__telemetry-value">408.2 KM</dd>
+          </div>
+          <div class="hero__telemetry-item">
+            <dt class="hero__telemetry-label">VEL</dt>
+            <dd class="js-telemetry-vel hero__telemetry-value">7.66 KM/S</dd>
+          </div>
+          <div class="hero__telemetry-item">
+            <dt class="hero__telemetry-label">COORD</dt>
+            <dd class="js-telemetry-coord hero__telemetry-value">12.04N 48.31E</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ===== 2. ABOUT ORBIX ===== -->
+    <section class="about" id="about">
+      <div class="js-reveal about__text">
+        <p class="about__eyebrow">About Orbix</p>
+        <h2 class="about__heading">Why we go</h2>
+        <p class="about__body">ORBIX exists to put working systems past the edge of the known map — not as a single launch, but as a standing program of crewed and autonomous missions built to outlast any one journey.</p>
+        <p class="about__body">Our vision is a permanent human presence in deep space within two generations: relay stations, mapped systems, and a crew manifest that keeps growing.</p>
+
+        <h3 class="about__subheading">Mission philosophy</h3>
+        <p class="about__body">We treat every launch as infrastructure, not a milestone. A mission that only reaches its destination has failed half its purpose — the other half is what it leaves behind for the next crew to use.</p>
+
+        <h3 class="about__subheading">Exploration strategy</h3>
+        <p class="about__body">Map first, settle second. ORBIX prioritizes wide, shallow surveys across many worlds before committing deep resources to any one of them — reducing risk and keeping options open as new data arrives.</p>
+
+        <h3 class="about__subheading">Long-term goals</h3>
+        <p class="about__body">By 2065, ORBIX aims to support a self-sustaining relay network spanning the inner solar system and beyond — a chain of waypoints that no single mission has to cross alone.</p>
+      </div>
+
+      <div class="js-reveal about__solar">
+        <div class="about__sun"></div>
+        <div class="about__orbit-ring about__orbit-ring--1"></div>
+        <div class="about__orbit-ring about__orbit-ring--2"></div>
+        <div class="about__orbit-ring about__orbit-ring--3"></div>
+        <div class="about__orbit-ring about__orbit-ring--4"></div>
+
+        <button class="js-planet-btn about__planet about__planet--mercury" data-name="Mercury" data-fact="Closest to the sun. A year here lasts just 88 Earth days.">
+          <img src="assets/img/mercury.jpg" alt="Mercury" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--venus" data-name="Venus" data-fact="The hottest planet in the solar system, despite not being closest to the sun.">
+          <img src="assets/img/venus.jpg" alt="Venus" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--earth" data-name="Earth" data-fact="The only known world with native life, and where every ORBIX mission begins.">
+          <img src="assets/img/earth.jpg" alt="Earth" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--mars" data-name="Mars" data-fact="Our first permanent foothold beyond Earth. Home to Mars Base since 2040.">
+          <img src="assets/img/mars.jpg" alt="Mars" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--jupiter" data-name="Jupiter" data-fact="The largest planet in the system. Its gravity quietly shapes every mission's route.">
+          <img src="assets/img/jupiter.jpg" alt="Jupiter" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--saturn" data-name="Saturn" data-fact="Famous for its rings, built from countless fragments of ice and rock.">
+          <img src="assets/img/saturn.jpg" alt="Saturn" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--uranus" data-name="Uranus" data-fact="Tilted almost completely on its side, it spins unlike any other planet.">
+          <img src="assets/img/uranus.jpg" alt="Uranus" loading="lazy">
+        </button>
+        <button class="js-planet-btn about__planet about__planet--neptune" data-name="Neptune" data-fact="The windiest planet known, with storms exceeding 2,000 km/h.">
+          <img src="assets/img/neptune.jpg" alt="Neptune" loading="lazy">
+        </button>
+
+        <p class="about__solar-caption">
+          <span class="js-planet-name about__solar-caption-name">Select a planet</span>
+          <span class="js-planet-fact about__solar-caption-fact">Tap any world in orbit to read a quick fact about it.</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- ===== 3. MISSION CONTROL CENTER ===== -->
+    <section class="control" id="control">
+      <div class="control__bg-photo"></div>
+      <p class="control__eyebrow">Mission control</p>
+      <h2 class="control__heading">Command the next launch window</h2>
+
+      <div class="control__board">
+        <div class="control__readout">
+          <p class="control__readout-label">System status</p>
+          <p class="js-control-status control__readout-value">STANDBY</p>
+          <div class="control__progress">
+            <div class="js-control-progress-bar control__progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="control__readout">
+          <p class="control__readout-label">Scan result</p>
+          <p class="js-control-scan-result control__readout-value control__readout-value--small">Awaiting scan input.</p>
+        </div>
+
+        <div class="control__buttons">
+          <button class="js-control-launch control__btn">Launch</button>
+          <button class="js-control-scan control__btn">Scan</button>
+          <button class="js-control-dock control__btn">Dock</button>
+          <button class="js-control-reset control__btn control__btn--ghost">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4. LIVE TELEMETRY DASHBOARD ===== -->
+    <section class="dashboard">
+      <p class="dashboard__eyebrow">Live telemetry</p>
+      <h2 class="dashboard__heading">Vitals from the void</h2>
+
+      <div class="dashboard__grid">
+        <div class="gauge">
+          <p class="gauge__label">Altitude</p>
+          <p class="js-gauge-altitude gauge__value">408 KM</p>
+          <div class="gauge__bar"><div class="js-gauge-bar-altitude gauge__bar-fill" style="width:62%"></div></div>
+        </div>
+        <div class="gauge">
+          <p class="gauge__label">Velocity</p>
+          <p class="js-gauge-velocity gauge__value">7.66 KM/S</p>
+          <div class="gauge__bar"><div class="js-gauge-bar-velocity gauge__bar-fill" style="width:76%"></div></div>
+        </div>
+        <div class="gauge">
+          <p class="gauge__label">Fuel</p>
+          <p class="js-gauge-fuel gauge__value">88%</p>
+          <div class="gauge__bar"><div class="js-gauge-bar-fuel gauge__bar-fill" style="width:88%"></div></div>
+        </div>
+        <div class="gauge">
+          <p class="gauge__label">Temperature</p>
+          <p class="js-gauge-temp gauge__value">-18°C</p>
+          <div class="gauge__bar"><div class="js-gauge-bar-temp gauge__bar-fill" style="width:40%"></div></div>
+        </div>
+        <div class="gauge">
+          <p class="gauge__label">Signal strength</p>
+          <p class="js-gauge-signal gauge__value">94%</p>
+          <div class="gauge__bar"><div class="js-gauge-bar-signal gauge__bar-fill" style="width:94%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 5. UNIVERSE EXPLORER ===== -->
+    <section class="universe" id="universe">
+      <p class="universe__eyebrow">Universe explorer</p>
+      <h2 class="universe__heading">Pick a world</h2>
+
+      <div class="universe__layout">
+        <div class="universe__display">
+          <img class="js-universe-planet universe__planet" src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA01249.jpg" alt="Mars" loading="lazy">
+          <div class="universe__info">
+            <h3 class="js-universe-name universe__name">Mars</h3>
+            <p class="js-universe-desc universe__desc">The red, dust-blown neighbor — our first permanent foothold beyond Earth.</p>
+            <dl class="universe__stats">
+              <div><dt>Temp</dt><dd class="js-universe-temp">-63°C avg</dd></div>
+              <div><dt>Distance</dt><dd class="js-universe-distance">225M KM</dd></div>
+              <div><dt>Habitability</dt><dd class="js-universe-hab">Low</dd></div>
+            </dl>
+          </div>
+        </div>
+
+        <div class="universe__list">
+          <button class="js-universe-btn universe__btn is-active" data-planet="0">Mars</button>
+          <button class="js-universe-btn universe__btn" data-planet="1">Europa</button>
+          <button class="js-universe-btn universe__btn" data-planet="2">Titan</button>
+          <button class="js-universe-btn universe__btn" data-planet="3">Kepler-9b</button>
+          <button class="js-universe-btn universe__btn" data-planet="4">Proxima b</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 6. MISSION STATISTICS ===== -->
+    <section class="stats" id="missions">
+      <p class="stats__eyebrow">Mission log</p>
+      <h2 class="stats__heading">Numbers that move with us</h2>
+      <div class="stats__grid">
+        <div class="stat">
+          <p class="js-counter stat__value" data-target="164">0</p>
+          <p class="stat__label">Missions launched</p>
+        </div>
+        <div class="stat">
+          <p class="js-counter stat__value" data-target="46">0</p>
+          <p class="stat__label">Worlds mapped</p>
+        </div>
+        <div class="stat">
+          <p class="js-counter stat__value" data-target="312">0</p>
+          <p class="stat__label">Crew trained</p>
+        </div>
+        <div class="stat">
+          <p class="js-counter stat__value" data-target="1980">0</p>
+          <p class="stat__label">Signals detected</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 7. DISCOVERIES ===== -->
+    <section class="discoveries">
+      <p class="discoveries__eyebrow">Discoveries</p>
+      <h2 class="discoveries__heading">What the missions found</h2>
+
+      <div class="discoveries__row">
+        <article class="js-discovery-card discovery">
+          <svg class="discovery__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="12" /><ellipse cx="20" cy="20" rx="18" ry="5" /></svg>
+          <h3 class="discovery__title">New planet</h3>
+          <p class="discovery__text">A rogue world, unbound to any star.</p>
+          <p class="js-discovery-detail discovery__detail">Designated ORX-271, this free-floating planet drifts through interstellar space with no parent star, detected through a gravitational microlensing event.</p>
+          <button class="js-discovery-toggle discovery__toggle">Read more</button>
+        </article>
+
+        <article class="js-discovery-card discovery">
+          <svg class="discovery__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4 L34 16 L28 36 L12 36 L6 16 Z" /></svg>
+          <h3 class="discovery__title">Rare mineral</h3>
+          <p class="discovery__text">A crystal structure unseen on Earth.</p>
+          <p class="js-discovery-detail discovery__detail">Recovered from a Titan ice core, this lattice mineral holds energy density far above anything mined on Earth, and is still being studied for safe extraction.</p>
+          <button class="js-discovery-toggle discovery__toggle">Read more</button>
+        </article>
+
+        <article class="js-discovery-card discovery">
+          <svg class="discovery__icon" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 L24 18 L38 14 L26 22 L34 36 L20 26 L6 36 L14 22 L2 14 L16 18 Z" /></svg>
+          <h3 class="discovery__title">Space anomaly</h3>
+          <p class="discovery__text">A region where instruments disagree.</p>
+          <p class="js-discovery-detail discovery__detail">A localized gravitational anomaly near the outer relay has caused three separate probes to log conflicting position data — still unexplained.</p>
+          <button class="js-discovery-toggle discovery__toggle">Read more</button>
+        </article>
+
+        <article class="js-discovery-card discovery">
+          <svg class="discovery__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="2.5" /><circle cx="20" cy="20" r="10" fill="none" /><circle cx="20" cy="20" r="17" fill="none" /></svg>
+          <h3 class="discovery__title">Signal detection</h3>
+          <p class="discovery__text">A repeating pulse, origin unconfirmed.</p>
+          <p class="js-discovery-detail discovery__detail">A narrow-band pulse repeating every 11.3 seconds has been logged by two independent relays. Natural origin has not been ruled out.</p>
+          <button class="js-discovery-toggle discovery__toggle">Read more</button>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 8. CREW DIVISION ===== -->
+    <section class="crew" id="crew">
+      <p class="crew__eyebrow">Crew division</p>
+      <h2 class="crew__heading">The people behind the mission</h2>
+
+      <div class="crew__layout">
+        <div class="crew__grid">
+          <article class="js-crew-card js-tilt-card card card--crew" data-crew="0">
+            <svg class="card__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="8" /><path d="M6 36 Q20 22 34 36 Z" /></svg>
+            <h3 class="card__title">Commander</h3>
+            <p class="card__text">Mission lead</p>
+          </article>
+          <article class="js-crew-card js-tilt-card card card--crew" data-crew="1">
+            <svg class="card__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="8" /><path d="M6 36 Q20 22 34 36 Z" /></svg>
+            <h3 class="card__title">Scientist</h3>
+            <p class="card__text">Research lead</p>
+          </article>
+          <article class="js-crew-card js-tilt-card card card--crew" data-crew="2">
+            <svg class="card__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="8" /><path d="M6 36 Q20 22 34 36 Z" /></svg>
+            <h3 class="card__title">Engineer</h3>
+            <p class="card__text">Systems lead</p>
+          </article>
+          <article class="js-crew-card js-tilt-card card card--crew" data-crew="3">
+            <svg class="card__icon" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="14" r="8" /><path d="M6 36 Q20 22 34 36 Z" /></svg>
+            <h3 class="card__title">Navigator</h3>
+            <p class="card__text">Route lead</p>
+          </article>
+        </div>
+
+        <aside class="crew__panel">
+          <p class="js-crew-panel-role crew__panel-role">Commander</p>
+          <p class="js-crew-panel-bio crew__panel-bio">Oversees mission-critical decisions and holds final authority during active flight phases. Eleven years of deep-space command experience.</p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===== 9. FLEET HANGAR ===== -->
+    <section class="fleet">
+      <p class="fleet__eyebrow">Fleet hangar</p>
+      <h2 class="fleet__heading">The ships that carry us</h2>
+
+      <div class="fleet__layout">
+        <div class="fleet__grid">
+          <button class="js-fleet-btn fleet__btn is-active" data-ship="0">Explorer X1</button>
+          <button class="js-fleet-btn fleet__btn" data-ship="1">Titan Runner</button>
+          <button class="js-fleet-btn fleet__btn" data-ship="2">Horizon Voyager</button>
+          <button class="js-fleet-btn fleet__btn" data-ship="3">Deep Space Carrier</button>
+        </div>
+
+        <div class="fleet__readout">
+          <svg class="fleet__icon" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 24 L48 24 L58 20 L48 16 L4 16 Z" /><path d="M14 16 L14 8 M26 16 L26 4 M14 24 L14 32 M26 24 L26 36" /></svg>
+          <h3 class="js-fleet-name fleet__name">Explorer X1</h3>
+          <dl class="fleet__stats">
+            <div><dt>Speed</dt><dd class="js-fleet-speed">42,000 KM/H</dd></div>
+            <div><dt>Capacity</dt><dd class="js-fleet-capacity">4 crew</dd></div>
+            <div><dt>Range</dt><dd class="js-fleet-range">12M KM</dd></div>
+            <div><dt>Fuel type</dt><dd class="js-fleet-fuel">Ion plasma</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 10. MISSION ARCHIVE ===== -->
+    <section class="gallery" id="log">
+      <p class="gallery__eyebrow">Mission archive</p>
+      <h2 class="gallery__heading">Where we've been</h2>
+
+      <div class="gallery__viewer">
+        <button class="js-gallery-prev gallery__btn gallery__btn--prev" aria-label="Previous mission">‹</button>
+
+        <div class="gallery__slide">
+          <img class="js-gallery-planet gallery__planet" src="https://d2pn8kiwq2w21t.cloudfront.net/original_images/jpegPIA22082.jpg" alt="Kepler-9b" loading="lazy">
+          <div class="gallery__caption">
+            <p class="js-gallery-name gallery__name">Kepler-9b</p>
+            <p class="js-gallery-desc gallery__desc">A rust-toned outpost world, three orbits from its dwarf star.</p>
+          </div>
+        </div>
+
+        <button class="js-gallery-next gallery__btn gallery__btn--next" aria-label="Next mission">›</button>
+      </div>
+
+      <div class="js-gallery-dots gallery__dots"></div>
+    </section>
+
+    <!-- ===== 11. STORY TIMELINE ===== -->
+    <section class="story">
+      <div class="js-story-panel story__panel" style="background-image: url('assets/img/shuttle-launch.jpg');">
+        <p class="story__index">2035</p>
+        <h2 class="story__heading">First launch</h2>
+        <p class="story__text">Every mission begins on a pad in the dark, counting down to the only second that matters.</p>
+      </div>
+      <div class="js-story-panel story__panel" style="background-image: url('assets/img/mars-colony.jpg');">
+        <p class="story__index">2040</p>
+        <h2 class="story__heading">Mars base</h2>
+        <p class="story__text">The first stillness — a settlement balanced between surviving and thriving, circling everything it left behind.</p>
+      </div>
+      <div class="js-story-panel story__panel" style="background-image: url('assets/img/titan-colony.jpg');">
+        <p class="story__index">2048</p>
+        <h2 class="story__heading">Titan colony</h2>
+        <p class="story__text">Past the asteroid belt, where the mission becomes the only home there is.</p>
+      </div>
+      <div class="js-story-panel story__panel" style="background-image: url('assets/img/lunar-gateway.jpg');">
+        <p class="story__index">2055</p>
+        <h2 class="story__heading">Deep space gateway</h2>
+        <p class="story__text">A waypoint built for ships that won't return for years — a door, not a destination.</p>
+      </div>
+      <div class="js-story-panel story__panel" style="background-image: url('assets/img/pioneer-probe.jpg');">
+        <p class="story__index">2065</p>
+        <h2 class="story__heading">Interstellar initiative</h2>
+        <p class="story__text">The next launch window is open. The crew manifest still has room for one more name.</p>
+      </div>
+    </section>
+
+    <!-- ===== 12. AI CORE ===== -->
+    <section class="ai-core">
+      <p class="ai-core__eyebrow">AI core</p>
+      <h2 class="ai-core__heading">The mind that flies with us</h2>
+
+      <div class="ai-core__layout">
+        <svg class="js-ai-network ai-core__network" viewBox="0 0 240 160" aria-hidden="true">
+          <line x1="120" y1="80" x2="40" y2="30" />
+          <line x1="120" y1="80" x2="200" y2="30" />
+          <line x1="120" y1="80" x2="40" y2="130" />
+          <line x1="120" y1="80" x2="200" y2="130" />
+          <line x1="120" y1="80" x2="120" y2="20" />
+          <circle class="ai-core__node ai-core__node--center" cx="120" cy="80" r="9" />
+          <circle class="ai-core__node" cx="40" cy="30" r="5" />
+          <circle class="ai-core__node" cx="200" cy="30" r="5" />
+          <circle class="ai-core__node" cx="40" cy="130" r="5" />
+          <circle class="ai-core__node" cx="200" cy="130" r="5" />
+          <circle class="ai-core__node" cx="120" cy="20" r="5" />
+        </svg>
+
+        <div class="ai-core__panel">
+          <div class="ai-core__metric">
+            <p class="ai-core__metric-label">Threat detection</p>
+            <p class="js-ai-threat ai-core__metric-value">Nominal</p>
+          </div>
+          <div class="ai-core__metric">
+            <p class="ai-core__metric-label">Navigation</p>
+            <p class="js-ai-nav ai-core__metric-value">Locked</p>
+          </div>
+          <div class="ai-core__metric">
+            <p class="ai-core__metric-label">Route optimization</p>
+            <p class="js-ai-route ai-core__metric-value">98.2%</p>
+          </div>
+          <div class="ai-core__metric">
+            <p class="ai-core__metric-label">Autonomous decisions</p>
+            <p class="js-ai-decisions ai-core__metric-value">1,204 today</p>
+          </div>
+          <button class="js-ai-diagnostics ai-core__btn">Run diagnostics</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 13. RECRUITMENT CENTER ===== -->
+    <section class="recruit" id="join">
+      <h2 class="recruit__heading">Ready for lift-off?</h2>
+      <p class="recruit__sub">Mission applications close at the next launch window.</p>
+
+      <form class="js-recruit-form recruit__form">
+        <div class="recruit__field">
+          <label for="recruit-name" class="recruit__label">Name</label>
+          <input type="text" id="recruit-name" class="js-recruit-name recruit__input" placeholder="Your name" required>
+        </div>
+        <div class="recruit__field">
+          <label for="recruit-role" class="recruit__label">Role</label>
+          <select id="recruit-role" class="js-recruit-role recruit__input">
+            <option>Commander</option>
+            <option>Scientist</option>
+            <option>Engineer</option>
+            <option>Navigator</option>
+          </select>
+        </div>
+        <div class="recruit__field">
+          <label for="recruit-level" class="recruit__label">Experience level</label>
+          <select id="recruit-level" class="js-recruit-level recruit__input">
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Expert</option>
+          </select>
+        </div>
+
+        <button type="submit" class="js-magnetic-btn recruit__submit">
+          <span class="cta__btn-text">Submit application</span>
+        </button>
+      </form>
+
+      <p class="js-recruit-confirmation recruit__confirmation"></p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p class="footer__brand">ORBIX</p>
+    <nav class="footer__links">
+      <a href="#about" class="footer__link">About</a>
+      <a href="#control" class="footer__link">Control</a>
+      <a href="#universe" class="footer__link">Universe</a>
+      <a href="#log" class="footer__link">Log</a>
+      <a href="#join" class="footer__link">Join</a>
+    </nav>
+    <p class="footer__note">© 2026 ORBIX. All transmissions logged.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
