@@ -110,22 +110,6 @@ Universe Explorer planet photos (Mars, Europa, Titan, exoplanet concepts) are of
 2. Open `index.html` directly in any modern browser (Chrome, Edge, Firefox).
 3. No build tools, package installation, or server setup required — it is a pure HTML/CSS/JS project.
 
-## Screenshots
-
-> Add screenshots below before final submission.
-
-1. Open the project in your browser.
-2. Capture the **Hero section** (full landing view).
-3. Capture the **Mission Statistics** section after counters finish animating.
-4. Capture the **System Cards** section with cursor hovering on a card (to show the tilt effect).
-5. Capture the **Mission Archive Gallery** on two different slides.
-6. Capture the **Dark Mode** and **Light Mode** states side by side.
-7. Save each screenshot as `screenshot-1.png`, `screenshot-2.png`, etc., and place them in a `screenshots/` folder.
-8. Embed them here using:
-   ```
-   ![Hero section](./screenshots/screenshot-1.png)
-   ```
-
 ## Outcome
 
 The project successfully demonstrates how JavaScript can transform a static webpage into an interactive digital experience through event handling, DOM updates, and dynamic content rendering. ORBIX serves as both a frontend development showcase and a practical implementation of interactive web technologies.
